@@ -17,6 +17,16 @@ another, [your report](#reporting-from-another-piano) is the most useful thing y
 pip install aiodisklavier
 ```
 
+## Command line
+
+The package includes a [command-line guide][cli] for playback, search, settings, radio and file transfers.
+Try a read-only command first. Replace `piano.local` with the piano's address.
+
+```bash
+aiodisklavier --host piano.local status
+aiodisklavier --host piano.local search "Clair de lune"
+```
+
 ## Use
 
 ```python
@@ -237,6 +247,8 @@ fixture, say — keeps working.
 
 **What is not.**
 
+- *The console interface.* Commands and their text and JSON output may change before 1.0.
+
 - *Submodule paths.* `aiodisklavier.client`, `.const`, `.models`, `.share` and `.exceptions`
   are an arrangement of files, and may be rearranged. Import from the top level. Anything
   spelled with a leading underscore is private, `python -m aiodisklavier`'s output included.
@@ -314,3 +326,5 @@ as shipped. The protocol was derived by observing traffic, not by decompiling an
 
 Yamaha, Disklavier and ENSPIRE are trademarks of Yamaha Corporation. This project is not
 affiliated with, endorsed by, or sponsored by Yamaha Corporation.
+
+[cli]: docs/cli.md
