@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The `aiodisklavier` command controls playback, settings, radio and notifications.
+  It also searches music and previews file transfers. See the [command-line guide][cli].
+
 ### Fixed
 
 - **Search works on a piano with no user playlists.** An ENSPIRE PRO grand on 5.25.01
@@ -400,3 +405,5 @@ These shaped the API and are documented in `docs/enspire-api.md`:
 [0.2.0]: https://github.com/reubenbijl/aiodisklavier/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/reubenbijl/aiodisklavier/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/reubenbijl/aiodisklavier/releases/tag/v0.1.0
+
+[cli]: docs/cli.md

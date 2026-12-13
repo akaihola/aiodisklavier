@@ -293,15 +293,17 @@ class Disklavier:
                     )
                     await asyncio.sleep(JSON_RETRY_DELAY)
                 continue
+            # Errors can reach the console or a bug report. State bodies
+            # can include an account name and passcode, even when truncated.
             if not isinstance(data, dict):
                 raise DisklavierResponseError(
-                    f"Disklavier returned unexpected JSON from {path}: {data!r}"
+                    f"Disklavier returned unexpected JSON from {path}: {type(data).__name__}"
                 )
             return data
 
         raise DisklavierResponseError(
             f"Disklavier returned invalid JSON from {path} after "
-            f"{JSON_RETRY_ATTEMPTS} attempts ({len(raw)} bytes): {raw[:200]!r}..."
+            f"{JSON_RETRY_ATTEMPTS} attempts ({len(raw)} bytes)"
         )
 
     @staticmethod
